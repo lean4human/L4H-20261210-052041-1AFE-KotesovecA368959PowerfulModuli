@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052041-1AFE-KotesovecA368959PowerfulModuli",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $m$ and an integer $s\\ge 2$, define\n\n$$S_s(m)=\\sum_{k=0}^{m-1}\\exp\\!\\left(\\frac{2\\pi i\\,k^s}{m}\\right).$$\n\nProve that if $S_s(m)\\ne 0$ for every integer $s\\ge 2$, then $m$ is powerful. That is, for every prime $p$ dividing $m$, one has $p^2\\mid m$.",
+          "title": "Kotěšovec’s first OEIS A368959 conjecture on powerful moduli",
+          "value": "The conjecture constrains the prime factorization of a modulus from the nonvanishing of its complete monomial exponential sums in every degree at least two."
+        },
+        "zh": {
+          "statement": "对正整数 $m$ 和整数 $s\\ge 2$，定义\n\n$$S_s(m)=\\sum_{k=0}^{m-1}\\exp\\!\\left(\\frac{2\\pi i\\,k^s}{m}\\right).$$\n\n证明若对每个整数 $s\\ge 2$ 都有 $S_s(m)\\ne 0$，则 $m$ 是幂满数，即对每个整除 $m$ 的素数 $p$，都有 $p^2\\mid m$。",
+          "title": "Kotěšovec 的 OEIS A368959 猜想 1（幂满模数）",
+          "value": "该猜想从所有次数至少为 2 的完全单项式指数和均非零这一条件，推出模数的素因数分解必须满足的限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Václav Kotěšovec"
+        ],
+        "locator": "COMMENTS (%C), line 1 (Conjecture 1). NAME (%N) defines A368959, and AUTHOR (%A) credits Václav Kotěšovec on 10 January 2024.",
+        "path": "README.md",
+        "prior_credit": "Václav Kotěšovec posed Conjecture 1 in OEIS A368959. The cited TrureTuring declaration proves the inclusion in A001694 for every positive modulus.",
+        "revision": "5ba16b856a1698571ee36e002ce7e2f2a627b641",
+        "sha256": "ee0b1b2fe66600fe18d00bd628a138681e1ff387ce161feb7b886b7e1603362d"
+      },
+      "state": "preparing",
+      "target_digest": "369abcbe6c6f657aba043029ea7c518f2b6101f6f56f19b0c820f895c9ef0fb2"
+    }
+  }
 }
