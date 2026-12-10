@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When m equals one the sum contains only k equal to zero. When s equals two the power in the summand is the ordinary square.",
+      "clause": "monomial-sum",
+      "conclusion": "The definition gives a single complex value S_s(m), which is the value tested for nonvanishing in A368959 NAME.",
+      "definitions": "Finset.range m is exactly the set of indices in the displayed sum. Natural k raised to s is cast into the complex numbers before multiplying by 2πi and dividing by m.",
+      "dependencies": "Finset.range, the cast of natural numbers into the complex field, Real.pi, Complex.I and Complex.exp give the displayed finite sum.",
+      "hypotheses": "The manuscript introduces m as positive and s at least two. The proposition applies the sum precisely under those constraints, while the Lean definition takes natural arguments.",
+      "nonvacuity": "A positive m gives at least the summand indexed by zero and supplies a nonzero complex denominator throughout the admissible range.",
+      "quantifiers": "The sum is evaluated for each admissible modulus and degree and ranges over every integer representative k from zero through m minus one.",
+      "scope_and_credit": "OEIS A368959 revision 25 NAME gives this formula. The manuscript and Target give two equivalent representations of the sum in Kotěšovec’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise 0 < m excludes zero, where the displayed quotient would have a zero denominator. The premise includes the first modulus one.",
+      "clause": "positive-modulus",
+      "conclusion": "For each admissible m, the next proof obligation is the universal nonvanishing premise followed by the powerful-number conclusion about that m.",
+      "definitions": "The natural-number value m serves as the modulus, determines the summation range, and is cast into the complex denominator in the exponential.",
+      "dependencies": "The domain restriction uses the ordinary strict order on natural numbers. The summand uses the image of m in the complex numbers.",
+      "hypotheses": "Lean expresses positive modulus by 0 < m, matching the manuscript and the sequence of positive moduli whose first listed term is one.",
+      "nonvacuity": "The modulus one is a witness to the positive domain and has complex exponential sum one throughout the allowed degrees.",
+      "quantifiers": "The claimed inclusion binds an arbitrary natural number m. The positivity premise on that same m restricts the implication to positive integers.",
+      "scope_and_credit": "The positive domain is the one used by the sequence and the frozen manuscript. The author line credits Václav Kotěšovec in January 2024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first checked degree is two and the degrees are unbounded. In the unit modulus each permitted degree gives exponential sum one.",
+      "clause": "universal-nonvanishing",
+      "conclusion": "Together with positivity, universal nonvanishing places m in the source sequence, allowing Conjecture 1 to assert that it is powerful.",
+      "definitions": "The expression compared with zero is the complete complex monomial sum. A368959 membership combines this condition with positive modulus.",
+      "dependencies": "The premise uses the frozen monomial-sum definition, natural-number order on the degree and inequality against complex zero.",
+      "hypotheses": "The whole universal nonvanishing condition is an antecedent of the inclusion. It concerns one fixed m and all qualifying exponents simultaneously.",
+      "nonvacuity": "At m equal to one the sole term is the exponential of zero and hence equals one. The premise holds simultaneously for every permitted degree.",
+      "quantifiers": "For a fixed positive m, every natural degree s satisfying 2 ≤ s is required. This is the same domain as integers s at least two.",
+      "scope_and_credit": "The universal membership condition is specified by NAME in Kotěšovec’s A368959 revision 25. The COMMENTS conjecture uses this sequence as its input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to one the prime-divisor condition is vacuous, consistently with the first entry. At a prime divisor the required power is exactly two.",
+      "clause": "powerful-inclusion",
+      "conclusion": "The implication sends members of A368959 into A001694 and concludes p squared divides that same m for every prime p dividing it.",
+      "definitions": "A001694 consists of the powerful positive integers. The final Lean clause expands powerfulness as square divisibility for every prime divisor.",
+      "dependencies": "The target uses natural primality, exponentiation and divisibility with the previous complex-sum definition. The known upstream proof is an independent citation.",
+      "hypotheses": "The premises on m are positivity and nonvanishing at every s at least two. Each prime-square obligation has the local premises p.Prime and p ∣ m.",
+      "nonvacuity": "The unit modulus satisfies the input membership condition. For a modulus with any prime divisor the consequent imposes a square-divisibility obligation at that prime.",
+      "quantifiers": "Each positive natural m satisfying the universal degree condition must satisfy the divisibility implication for each natural prime p.",
+      "scope_and_credit": "The first COMMENTS line attributes the forward inclusion to the OEIS entry credited to Kotěšovec. The fixed TrureTuring result supplies the subsequent formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at modulus one, as listed in revision 25. Degree two remains admissible at that boundary, with the same single summand.",
+      "clause": "unit-modulus",
+      "conclusion": "The positive number one is powerful because no prime divides it. The final natural-number implication expresses this boundary case.",
+      "definitions": "Finset.range 1 contains exactly zero and the admissible positive powers of zero are zero, making the sole summand exp(0).",
+      "dependencies": "The boundary uses the singleton Finset.range 1, the complex exponential at zero and the natural-number fact that a prime cannot divide one.",
+      "hypotheses": "The unit modulus meets strict positivity. Its sum equals one for each permitted degree, so it meets the second premise as well.",
+      "nonvacuity": "The unit case exhibits a modulus satisfying the antecedent for all degrees and confirms the implication has an admissible instance.",
+      "quantifiers": "The general quantifier on m includes one. At this modulus all natural degrees at least two still occur in the same universal premise.",
+      "scope_and_credit": "The first listed term in Kotěšovec’s A368959 is one. The frozen manuscript records its inclusion and the target retains the same boundary.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e56d97762cfd210cbd064df75a38b2ffa32cdd4f27a4001990936897cbdf43b",
+  "repository": "lean4human/L4H-20261210-052041-1AFE-KotesovecA368959PowerfulModuli",
+  "reviewer_operation": "site-review-9sb3a0duY5bNUAkKMN-Cqu8Lfru5XmpqrHQDNuuJs8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the full inclusion in the first COMMENTS line of OEIS A368959 revision 25. NAME fixes the range and summand and requires every degree at least two. Positivity and the unit boundary match the source domain. A001694 is expanded into the prime-square conclusion, keeping the source direction and the same modulus throughout. The second COMMENTS line is a separate conjecture.",
+  "source_digest": "ee0b1b2fe66600fe18d00bd628a138681e1ff387ce161feb7b886b7e1603362d",
+  "target_id": "proposition"
+}
