@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$S_s(m)=\\sum_{k=0}^{m-1}\\exp\\!\\left(\\frac{2\\pi i\\,k^s}{m}\\right).$$",
+      "id": "monomial-sum",
+      "lean_fragment": "noncomputable def kotesovecA368959MonomialSum (m s : ℕ) : ℂ :=\n  ∑ k ∈ Finset.range m, Complex.exp (2 * Real.pi * Complex.I * ((k ^ s : ℕ) : ℂ) / m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $m$ and an integer $s\\ge 2$, define",
+      "id": "positive-modulus",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $S_s(m)\\ne 0$ for every integer $s\\ge 2$",
+      "id": "universal-nonvanishing",
+      "lean_fragment": "    (∀ s : ℕ, 2 ≤ s → kotesovecA368959MonomialSum m s ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that if $S_s(m)\\ne 0$ for every integer $s\\ge 2$, then $m$ is powerful. That is, for every prime $p$ dividing $m$, one has $p^2\\mid m$.",
+      "id": "powerful-inclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    (∀ s : ℕ, 2 ≤ s → kotesovecA368959MonomialSum m s ≠ 0) →\n    ∀ p : ℕ, p.Prime → p ∣ m → p ^ 2 ∣ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The range of moduli includes $m=1$.",
+      "id": "unit-modulus",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m →\n    (∀ s : ℕ, 2 ≤ s → kotesovecA368959MonomialSum m s ≠ 0) →\n    ∀ p : ℕ, p.Prime → p ∣ m → p ^ 2 ∣ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ba16b856a1698571ee36e002ce7e2f2a627b641",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the complete forward inclusion of A368959 in A001694 as prime-square divisibility. It spells out the finite complex sum and the unbounded degree condition.",
+      "credit": "Václav Kotěšovec is credited in OEIS A368959 revision 25, where the first COMMENTS line records Conjecture 1. The separately cited fixed TrureTuring declaration KotesovecConjectureOne.result supplies the formal proof.",
+      "motivation": "The complete monomial exponential sums test a positive modulus in every degree from two onward. Kotěšovec’s conjecture asks what the combined nonvanishing condition forces about the prime factors of the modulus.",
+      "statement": "For a positive integer $m$ and an integer $s\\ge 2$, define\n\n$$S_s(m)=\\sum_{k=0}^{m-1}\\exp\\!\\left(\\frac{2\\pi i\\,k^s}{m}\\right).$$\n\nProve that if $S_s(m)\\ne 0$ for every integer $s\\ge 2$, then $m$ is powerful. That is, for every prime $p$ dividing $m$, one has $p^2\\mid m$.",
+      "title": "Kotěšovec’s first OEIS A368959 conjecture on powerful moduli"
+    },
+    "zh": {
+      "contribution": "Lean 用每个素因子的平方都整除模数这一条件表述 A368959 包含于 A001694，并明确写出有限复数指数和和无上界的次数全称条件。",
+      "credit": "OEIS A368959 第 25 版 AUTHOR 署名 Václav Kotěšovec，首条 COMMENTS 记载猜想 1。固定版本的 TrureTuring 声明 KotesovecConjectureOne.result 提供形式化证明。",
+      "motivation": "固定一个正整数模数，考察次数从二开始的全部完全单项式指数和。Kotěšovec 的猜想询问这些和同时非零对模数的素因数分解有什么限制。",
+      "statement": "对正整数 $m$ 和整数 $s\\ge 2$，定义\n\n$$S_s(m)=\\sum_{k=0}^{m-1}\\exp\\!\\left(\\frac{2\\pi i\\,k^s}{m}\\right).$$\n\n证明若对每个整数 $s\\ge 2$ 都有 $S_s(m)\\ne 0$，则 $m$ 是幂满数，即对每个整除 $m$ 的素数 $p$，都有 $p^2\\mid m$。",
+      "title": "Kotěšovec 的 OEIS A368959 猜想 1（幂满模数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052041-1AFE-KotesovecA368959PowerfulModuli",
+  "review_scope": {
+    "boundary_cases": "At m equal to one the single term equals one, so the hypothesis holds and the prime condition is vacuous. Degree two is included. Positivity on m excludes a zero modulus.",
+    "correspondence": {
+      "conclusion": "For every prime p dividing a positive modulus that meets the sequence condition, p squared divides the modulus.",
+      "correspondence": "The two successive Lean premises express membership of m in A368959. The conclusion is the defining prime-factor condition for membership of the same positive m in A001694.",
+      "definitions": "The finite range, natural power, complex exponential and positive modulus agree across the manuscript, NAME and Target. The target expands A001694 by prime-square divisibility.",
+      "hypotheses": "The target binds a positive integer modulus and assumes nonvanishing of the complete sum for every integer degree at least two. For the final clause p is any prime divisor.",
+      "reviewer": "site-review-9sb3a0duY5bNUAkKMN-Cqu8Lfru5XmpqrHQDNuuJs8U",
+      "scope": "The requested proposition is the complete forward inclusion in Conjecture 1. COMMENTS line 2 contains the separate Conjecture 2 about the A338325 family and four named moduli.",
+      "source_statement": "OEIS A368959 revision 25, COMMENTS line 1, asserts that A368959 is a subset of A001694. NAME specifies membership through the complete complex sums."
+    },
+    "dependencies": "The target is a Mathlib-only statement about natural numbers and complex exponentials. The fixed TrureTuring declaration is cited for its proof as a separate submission.",
+    "domains": "The modulus is positive, the degree is a natural number at least two, and k runs through the natural indices below m. The exponential sum lies in the complex field.",
+    "nonvacuity": "The unit modulus listed as the first source term satisfies all antecedents. The divisibility clause then expresses the usual powerful-number condition also used for moduli with prime factors.",
+    "preparer": "site-publication-5ba16b856a1698571ee36e002ce7e2f2a627b641",
+    "reviewer": "site-review-9sb3a0duY5bNUAkKMN-Cqu8Lfru5XmpqrHQDNuuJs8U",
+    "source_sha256": "ee0b1b2fe66600fe18d00bd628a138681e1ff387ce161feb7b886b7e1603362d",
+    "target_digest": "369abcbe6c6f657aba043029ea7c518f2b6101f6f56f19b0c820f895c9ef0fb2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Václav Kotěšovec"
+    ],
+    "locator": "COMMENTS (%C), line 1 (Conjecture 1). NAME (%N) defines A368959, and AUTHOR (%A) credits Václav Kotěšovec on 10 January 2024.",
+    "path": "README.md",
+    "prior_credit": "Václav Kotěšovec posed Conjecture 1 in OEIS A368959. The cited TrureTuring declaration proves the inclusion in A001694 for every positive modulus.",
+    "revision": "5ba16b856a1698571ee36e002ce7e2f2a627b641",
+    "sha256": "ee0b1b2fe66600fe18d00bd628a138681e1ff387ce161feb7b886b7e1603362d"
+  },
+  "source_digest": "ee0b1b2fe66600fe18d00bd628a138681e1ff387ce161feb7b886b7e1603362d",
+  "sources": {
+    "README.md": {
+      "sha256": "ee0b1b2fe66600fe18d00bd628a138681e1ff387ce161feb7b886b7e1603362d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def kotesovecA368959MonomialSum (m s : ℕ) : ℂ :=\n  ∑ k ∈ Finset.range m, Complex.exp (2 * Real.pi * Complex.I * ((k ^ s : ℕ) : ℂ) / m)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    (∀ s : ℕ, 2 ≤ s → kotesovecA368959MonomialSum m s ≠ 0) →\n    ∀ p : ℕ, p.Prime → p ∣ m → p ^ 2 ∣ m\n",
+    "state": "preparing",
+    "target_digest": "369abcbe6c6f657aba043029ea7c518f2b6101f6f56f19b0c820f895c9ef0fb2"
+  },
+  "target_id": "proposition"
+}
