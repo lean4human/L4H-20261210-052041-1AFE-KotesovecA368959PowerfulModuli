@@ -24,6 +24,30 @@
           "value": "该猜想从所有次数至少为 2 的完全单项式指数和均非零这一条件，推出模数的素因数分解必须满足的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "At m equal to one the single term equals one, so the hypothesis holds and the prime condition is vacuous. Degree two is included. Positivity on m excludes a zero modulus.",
+        "correspondence": {
+          "conclusion": "For every prime p dividing a positive modulus that meets the sequence condition, p squared divides the modulus.",
+          "correspondence": "The two successive Lean premises express membership of m in A368959. The conclusion is the defining prime-factor condition for membership of the same positive m in A001694.",
+          "definitions": "The finite range, natural power, complex exponential and positive modulus agree across the manuscript, NAME and Target. The target expands A001694 by prime-square divisibility.",
+          "hypotheses": "The target binds a positive integer modulus and assumes nonvanishing of the complete sum for every integer degree at least two. For the final clause p is any prime divisor.",
+          "reviewer": "site-review-9sb3a0duY5bNUAkKMN-Cqu8Lfru5XmpqrHQDNuuJs8U",
+          "scope": "The requested proposition is the complete forward inclusion in Conjecture 1. COMMENTS line 2 contains the separate Conjecture 2 about the A338325 family and four named moduli.",
+          "source_statement": "OEIS A368959 revision 25, COMMENTS line 1, asserts that A368959 is a subset of A001694. NAME specifies membership through the complete complex sums."
+        },
+        "dependencies": "The target is a Mathlib-only statement about natural numbers and complex exponentials. The fixed TrureTuring declaration is cited for its proof as a separate submission.",
+        "domains": "The modulus is positive, the degree is a natural number at least two, and k runs through the natural indices below m. The exponential sum lies in the complex field.",
+        "evidence": {
+          "audit_sha256": "0440fcd336556c55c186e0b61aad95a669853c5c5653742f5f3086d05b7fae9a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e56d97762cfd210cbd064df75a38b2ffa32cdd4f27a4001990936897cbdf43b"
+        },
+        "nonvacuity": "The unit modulus listed as the first source term satisfies all antecedents. The divisibility clause then expresses the usual powerful-number condition also used for moduli with prime factors.",
+        "preparer": "site-publication-5ba16b856a1698571ee36e002ce7e2f2a627b641",
+        "reviewer": "site-review-9sb3a0duY5bNUAkKMN-Cqu8Lfru5XmpqrHQDNuuJs8U",
+        "source_sha256": "ee0b1b2fe66600fe18d00bd628a138681e1ff387ce161feb7b886b7e1603362d",
+        "target_digest": "369abcbe6c6f657aba043029ea7c518f2b6101f6f56f19b0c820f895c9ef0fb2"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "5ba16b856a1698571ee36e002ce7e2f2a627b641",
         "sha256": "ee0b1b2fe66600fe18d00bd628a138681e1ff387ce161feb7b886b7e1603362d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "369abcbe6c6f657aba043029ea7c518f2b6101f6f56f19b0c820f895c9ef0fb2"
     }
   }
